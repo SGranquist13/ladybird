@@ -1,6 +1,7 @@
 include(fontconfig)
 
 set(SOURCES
+    AIService.cpp
     Application.cpp
     Attribute.cpp
     Autocomplete.cpp

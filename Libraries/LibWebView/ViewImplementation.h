@@ -306,6 +306,11 @@ protected:
     RefPtr<Action> m_search_selected_text_action;
     Optional<String> m_search_text;
 
+    // AI Actions
+    RefPtr<Action> m_summarize_page_action;
+    RefPtr<Action> m_explain_selected_text_action;
+    RefPtr<Action> m_translate_selection_action;
+
     RefPtr<Action> m_take_visible_screenshot_action;
     RefPtr<Action> m_take_full_screenshot_action;
 

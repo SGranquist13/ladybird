@@ -33,6 +33,11 @@ enum class ActionID {
 
     SearchSelectedText,
 
+    // AI Features
+    SummarizePage,
+    ExplainSelectedText,
+    TranslateSelection,
+
     TakeVisibleScreenshot,
     TakeFullScreenshot,
 

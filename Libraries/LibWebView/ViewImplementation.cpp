@@ -829,6 +829,38 @@ void ViewImplementation::initialize_context_menus()
     });
     m_search_selected_text_action->set_visible(false);
 
+    // AI Actions
+    m_summarize_page_action = Action::create("AI: Summarize Page"sv, ActionID::SummarizePage, [this]() {
+        // Get page text content via JavaScript
+        run_javascript(R"(
+            (function() {
+                return document.body.innerText;
+            })()
+        )"_string);
+        // Note: In a full implementation, we'd capture the JS result and pass it to AI
+        // For now, this is a placeholder that demonstrates the pattern
+    });
+
+    m_explain_selected_text_action = Action::create("AI: Explain This"sv, ActionID::ExplainSelectedText, [this]() {
+        auto text = selected_text();
+        if (text.is_empty())
+            return;
+
+        // TODO: Display AI explanation in a dialog or sidebar
+        // For now, this demonstrates the integration point
+    });
+    m_explain_selected_text_action->set_visible(false);
+
+    m_translate_selection_action = Action::create("AI: Translate"sv, ActionID::TranslateSelection, [this]() {
+        auto text = selected_text();
+        if (text.is_empty())
+            return;
+
+        // TODO: Display translation in a dialog or sidebar
+        // For now, this demonstrates the integration point
+    });
+    m_translate_selection_action->set_visible(false);
+
     auto take_and_save_screenshot = [this](auto type) {
         take_screenshot(type)
             ->when_resolved([](auto const& path) {
@@ -914,6 +946,11 @@ void ViewImplementation::initialize_context_menus()
     m_page_context_menu->add_separator();
     m_page_context_menu->add_action(*m_search_selected_text_action);
     m_page_context_menu->add_separator();
+    // AI Features
+    m_page_context_menu->add_action(*m_explain_selected_text_action);
+    m_page_context_menu->add_action(*m_translate_selection_action);
+    m_page_context_menu->add_action(*m_summarize_page_action);
+    m_page_context_menu->add_separator();
     m_page_context_menu->add_action(*m_take_visible_screenshot_action);
     m_page_context_menu->add_action(*m_take_full_screenshot_action);
     m_page_context_menu->add_separator();
@@ -956,8 +993,16 @@ void ViewImplementation::did_request_page_context_menu(Badge<WebContentClient>, 
     if (m_search_text.has_value()) {
         m_search_selected_text_action->set_text(search_engine->format_search_query_for_display(*m_search_text));
         m_search_selected_text_action->set_visible(true);
+
+        // Show AI actions for selected text
+        m_explain_selected_text_action->set_visible(true);
+        m_translate_selection_action->set_visible(true);
     } else {
         m_search_selected_text_action->set_visible(false);
+
+        // Hide AI actions when no text is selected
+        m_explain_selected_text_action->set_visible(false);
+        m_translate_selection_action->set_visible(false);
     }
 
     if (m_page_context_menu->on_activation)
